@@ -38,3 +38,42 @@ For instance, for the "Change case" rule we have a parameter to indicate the sen
     public String getSentenceSeparator() {
         return sentenceSeparator;
     }
+
+In setter methods of parameters that can assume invalid value, it is necessary to call `checkConfiguration()` in order to validate the current configuration. To notify the validity it is used `setValid(boolean)`, as follows:
+
+    @Override
+    protected void checkConfiguration() throws InvalidParametersException {
+        List<Integer> invalidParameters = new ArrayList<Integer>(PARAMETERS_COUNT);
+        
+        if (this.textToMove == null || this.textToMove.isEmpty()) {
+            invalidParameters.add(PARAMETER_TEXT_TO_MOVE);
+
+        } else if (this.regex) {
+            try {
+                Pattern.compile(this.textToMove);
+            } catch (PatternSyntaxException exception) {
+                invalidParameters.add(PARAMETER_TEXT_TO_MOVE);
+            }
+        }
+        
+        if (this.textToSearch == null || this.textToSearch.isEmpty()) {
+            invalidParameters.add(PARAMETER_TEXT_TO_SEARCH);
+
+        } else if (this.regex) {
+            try {
+                Pattern.compile(this.textToSearch);
+            } catch (Exception exception) {
+                invalidParameters.add(PARAMETER_TEXT_TO_SEARCH);
+            }
+        }
+        
+        if (invalidParameters.size() > 0) {
+            super.setValid(false);
+            throw new InvalidParametersException(invalidParameters, "One or more paramters are invalid");
+            
+        } else {
+            super.setValid(true);
+        }
+    }
+
+Note that, in order to notify error on multiple parameters (so it is possible to highlight related fields), an [InvalidParametersException](https://pasdam.github.io/batchRegexRenamer/javadoc/com/pasdam/regexren/gui/rules/InvalidParametersException.html) is used.
