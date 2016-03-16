@@ -78,6 +78,8 @@ In setter methods of parameters that can assume invalid value, it is necessary t
 
 Note that, in order to notify error on multiple parameters (so it is possible to highlight related fields), an [InvalidParametersException](https://pasdam.github.io/batchRegexRenamer/javadoc/com/pasdam/regexren/gui/rules/InvalidParametersException.html) is used.
 
+TODO: get/parse rule's specific parameters, create configured rule
+
 ## Rule's panel
 The rule's panel must extends [RuleContentPanel](https://pasdam.github.io/batchRegexRenamer/javadoc/com/pasdam/regexren/gui/RuleContentPanel.html).
 
