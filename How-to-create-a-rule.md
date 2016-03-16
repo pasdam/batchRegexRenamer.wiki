@@ -77,3 +77,33 @@ In setter methods of parameters that can assume invalid value, it is necessary t
     }
 
 Note that, in order to notify error on multiple parameters (so it is possible to highlight related fields), an [InvalidParametersException](https://pasdam.github.io/batchRegexRenamer/javadoc/com/pasdam/regexren/gui/rules/InvalidParametersException.html) is used.
+
+## Rule's panel
+The rule's panel must extends [RuleContentPanel](https://pasdam.github.io/batchRegexRenamer/javadoc/com/pasdam/regexren/gui/RuleContentPanel.html).
+
+In the constructor it is necessary to call the one of the base class, in order to set the rule's factory associated with the panel, the panel's height, and the layout's axis. After that it is possible to add configuration fields to it.
+
+Once defined panel's components, the fields should be initialized with the factory parameters values. As final step, it is possible to set internal events handler.
+
+Following, there is an example:
+
+    /** Create the panel */
+    public ChangeCasePanel(ChangeCaseFactory ruleFactory) {
+        super(ruleFactory, ONE_ROW_PANEL_HEIGHT, BoxLayout.X_AXIS);
+        
+        // create and add target label
+        this.targetLabel = new JLabel();
+        this.targetLabel.setAlignmentX(CENTER_ALIGNMENT);
+        add(this.targetLabel);
+        
+        // ... create and add other components
+        
+        // set parameters from ruleFactory
+        this.separatorText.setText(ruleFactory.getSentenceSeparator());
+        this.regexCheckbox.setSelected(ruleFactory.isRegex());
+
+        // set values listener
+        this.eventHandler = new InternalEventHandler();
+        this.regexCheckbox.addItemListener(this.eventHandler);
+        this.separatorText.getDocument().addDocumentListener(this.eventHandler);
+    }
