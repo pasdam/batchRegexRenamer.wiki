@@ -1,10 +1,40 @@
 Each rule must have two different component: a factory class, used to configure and create the effective rule instance used to rename files, and a GUI element used to allow users to set its parameters.
 
-# Create the factory class
+## Rule type
+In order to allow the other application components to distinguish between rule type, there is an enumeration with all types, so the first thing to do is to insert a new value in such class.
+
+For instance, for the "Change case" rule, we have:
+
+    /**	Rule that allows to change the case */
+	CHANGE_CASE (0),`
+
+Please note that the numeric value between parenthesis is the unique id of that particular rule type, and it is used in the static method of the enum to parse an integer value and create a RuleType object.
+
+
+## Create the factory class
 Each factory must extends the class _AbstractRuleFactory_, which has the following abstract methods to implement:
 * checkConfiguration: performs a check of the configuration and throws a [RuntimeException](https://docs.oracle.com/javase/6/docs/api/java/lang/RuntimeException.html) if one or more parameters have invalid values;
 * createConfiguredRule: that creates the configured rule starting from factory object's parameters;
 * getRuleSpecificParameters: that returns a string array with all the configuration's parameter;
 * parseRuleSpecificParameters: in which parse string parameters and configure the factory object.
 
-The factory class must have a getter and a setter method for each parameter.
+In the constructor, it is necessary to call the one of the base class, in order to set the rule type.
+For instance:
+
+    /**	Creates a {@link ChangeCaseFactory} */
+    public ChangeCaseFactory() {
+        super(RuleType.CHANGE_CASE);
+    }
+
+The factory class must have a getter and a setter method for each parameter. It is important, in each setter method, to call `super.configurationChanged()`, in order to notify changes to any listener.
+
+For instance, for the "Change case" rule we have a parameter to indicate the sentence separator, so there are the following methods:
+
+    public void setSentenceSeparator(String sentenceSeparator) throws PatternSyntaxException, NullPointerException {
+        this.sentenceSeparator = sentenceSeparator;
+        super.configurationChanged();
+    }
+
+    public String getSentenceSeparator() {
+        return sentenceSeparator;
+    }
