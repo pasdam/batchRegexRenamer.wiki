@@ -1,18 +1,18 @@
 Each rule must have two different component: a factory class, used to configure and create the effective rule instance used to rename files, and a GUI element used to allow users to set its parameters.
 
 ## Rule type
-In order to allow the other application components to distinguish between rule type, there is an enumeration with all types, so the first thing to do is to insert a new value in such class.
+In order to allow the other application components to distinguish between rule type, there is an [enumeration](https://pasdam.github.io/batchRegexRenamer/javadoc/com/pasdam/regexren/model/RuleType.html) with all types, so the first thing to do is to insert a new value in such class.
 
 For instance, for the "Change case" rule, we have:
 
     /**	Rule that allows to change the case */
 	CHANGE_CASE (0),`
 
-Please note that the numeric value between parenthesis is the unique id of that particular rule type, and it is used in the static method of the enum to parse an integer value and create a RuleType object.
+Please note that the numeric value between parenthesis is the unique id of that particular rule type, and it is used in the static method of the enum to parse an integer value and create a [RuleType](https://pasdam.github.io/batchRegexRenamer/javadoc/com/pasdam/regexren/model/RuleType.html) object.
 
 
 ## Create the factory class
-Each factory must extends the class _AbstractRuleFactory_, which has the following abstract methods to implement:
+Each factory must extends the class [AbstractRuleFactory](https://pasdam.github.io/batchRegexRenamer/javadoc/com/pasdam/regexren/gui/rules/AbstractRuleFactory.html), which has the following abstract methods to implement:
 * checkConfiguration: performs a check of the configuration and throws a [RuntimeException](https://docs.oracle.com/javase/6/docs/api/java/lang/RuntimeException.html) if one or more parameters have invalid values;
 * createConfiguredRule: that creates the configured rule starting from factory object's parameters;
 * getRuleSpecificParameters: that returns a string array with all the configuration's parameter;
